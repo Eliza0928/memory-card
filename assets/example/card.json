@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "recipient": "Mira",
+  "sender": "Lina",
+  "occasion": "乔迁",
+  "footer": "",
+  "limit": 60,
+  "quotes_only": true,
+  "theme": {
+    "ground": "#0D3539",
+    "ink": "#1C4444",
+    "paper": "#FBF1DD",
+    "gold": "#D6AE6B"
+  },
+  "cover": {
+    "media": "book.jpg",
+    "seconds": 1.5,
+    "lines": [
+      "Chez toi"
+    ]
+  },
+  "letter": {
+    "media": "teal.jpg",
+    "seconds": 3,
+    "lines": [
+      "你说，等安顿下来，",
+      "请我去听一回海。"
+    ]
+  },
+  "sources": [
+    {
+      "id": "a",
+      "kind": "body",
+      "checked": true,
+      "locator": "虚构示例 · 春日来信",
+      "body": "窗帘还没挂好，海风先住了进来。"
+    },
+    {
+      "id": "b",
+      "kind": "body",
+      "checked": true,
+      "locator": "虚构示例 · 海边散步",
+      "body": "还记得那只贝壳吗？搬了三次家，我还留着它。"
+    },
+    {
+      "id": "c",
+      "kind": "body",
+      "checked": true,
+      "locator": "虚构示例 · 搬家日记",
+      "body": "今天终于拆完了箱子。杯子买了两只，等你来挑。"
+    }
+  ],
+  "pages": [
+    {
+      "label": "April",
+      "media": [
+        "window.jpg"
+      ],
+      "source": "a",
+      "lines": [
+        "窗帘还没挂好，",
+        "海风先住了进来。"
+      ],
+      "seconds": 3.5
+    },
+    {
+      "label": "June",
+      "media": [
+        "shell.jpg"
+      ],
+      "source": "b",
+      "lines": [
+        "搬了三次家，",
+        "我还留着它。"
+      ],
+      "seconds": 3.5,
+      "reverse": true
+    },
+    {
+      "label": "October",
+      "media": [
+        {
+          "path": "cups.jpg",
+          "focus": [
+            0.5,
+            0.58
+          ]
+        }
+      ],
+      "source": "c",
+      "lines": [
+        "杯子买了两只，",
+        "等你来挑。"
+      ],
+      "seconds": 3.5
+    }
+  ],
+  "closing": {
+    "media": "coast.jpg",
+    "seconds": 5,
+    "lines": [
+      "我挑青色的那只。",
+      "茶叶我带。"
+    ]
+  },
+  "music": null
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "一人一册 · 私人影像贺卡"
+  short_description: "从照片、视频和原话里挑选共同记忆，制作有前后呼应的专属贺卡"
+  default_prompt: "请用 $memory-card 为一位特别的人做一支私人影像贺卡，先整理原话和素材，再设计能让对方认出自己的细节。"
