@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "recipient": "青禾",
+  "sender": "小林",
+  "occasion": "给昔日合伙人的一声问候",
+  "limit": 20,
+  "footer": "",
+  "quotes_only": false,
+  "music": null,
+  "theme": {
+    "ground": "#133739",
+    "gold": "#DBBF89",
+    "ink": "#213B40",
+    "paper": "#F8F2E6"
+  },
+  "cover": {
+    "media": "book.jpg",
+    "seconds": 2,
+    "lines": []
+  },
+  "sources": [],
+  "pages": [
+    {
+      "label": "窗前",
+      "media": [
+        "window.jpg"
+      ],
+      "role": "sender",
+      "lines": [
+        "还记得海边那扇窗吗？",
+        "我们在那儿商量店铺的设计。"
+      ],
+      "seconds": 5.5,
+      "note": "虚构示例。送礼者讲述共同回忆，画面为示意。"
+    },
+    {
+      "label": "贝壳",
+      "media": [
+        "shell.jpg"
+      ],
+      "role": "sender",
+      "lines": [
+        "我还记得，",
+        "你喜欢捡贝壳。"
+      ],
+      "seconds": 3.5,
+      "note": "虚构示例。喜好由送礼者提供，不推测收件人现在的生活。"
+    }
+  ],
+  "closing": {
+    "media": "teal.jpg",
+    "seconds": 5,
+    "lines": [
+      "愿下次潮退，",
+      "你能捡到一枚喜欢的。"
+    ]
+  }
+}

@@ -45,7 +45,8 @@ def probe(path):
     data = json.loads(subprocess.check_output(args, timeout=45))
     tracks = data.get('streams',[])
     video = next((s for s in tracks if s['codec_type']=='video'), {})
-    duration = video.get('duration') or data.get('format',{}).get('duration')
+    duration = None if Path(path).suffix.lower() in PHOTOS else (
+        video.get('duration') or data.get('format',{}).get('duration'))
     return {'width':video.get('width'), 'height':video.get('height'),
             'duration':float(duration) if duration not in (None,'N/A') else None,
             'audio':any(s['codec_type']=='audio' for s in tracks)}
@@ -165,6 +166,8 @@ def read_plan(filename):
                           role=role, locator=rec.get('locator',''),frames=n,reverse=reverse,
                           media=[media(x,n/FPS/len(shots),pos) for x in shots]))
     require(pages,'至少需要一个回忆章节')
+    for flag in ('annual','require_quotes'):
+        require(type(data.get(flag,False)) is bool, f'{flag} 必须是布尔值')
     if data.get('annual'):
         months = [p['month'] for p in pages]
         require(all(type(m) is int and 1<=m<=12 for m in months), '年历模式要为每页填写整数 month')

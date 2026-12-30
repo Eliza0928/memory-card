@@ -101,7 +101,7 @@ def type_layers(block,plan,w,h):
             add(line,.50,.483+.065*i,58,SERIF,.095+i*.08)
     if kind=='closing':
         for i,line in enumerate(lines):
-            add(line,.50,.525+.065*i,59,SERIF,.10+i*.07)
+            add(line,.50,.525+.065*i,63,SERIF,.10+i*.07)
         add(plan['sender'],.50,.777,123,SCRIPT,.39,gold)
     layers=[]
     for text,px,py,sz,face,delay,color,span in entries:
@@ -130,12 +130,18 @@ def stage(block,plan,w,h):
     count=block['frames']
     layers=type_layers(block,plan,w,h)
     is_cover=block['kind']=='cover'
+    shade=None
+    if layers and block['kind']=='closing':
+        # Hold the horizon bright, lower highlights beneath the closing note.
+        alpha=bytes(round(138*blend((y/h-.32)/.19)*(1-.45*blend((y/h-.8)/.2))) for y in range(h))
+        shade=Image.frombytes('L',(1,h),alpha).resize((w,h))
+        blue=Image.new('RGB',(w,h),(7,12,20))
     with closing(backgrounds(block['plate'],count,w,h)) as plates:
         for i,plate in enumerate(plates):
             if is_cover and i>0:
                 yield raw
                 continue
-            canvas=plate.copy()
+            canvas=Image.composite(blue,plate,shade) if shade is not None else plate.copy()
             for strip,y,delay in layers:
                 opacity=1. if is_cover else blend((i/count-delay)/min(.19,.6*FPS/count))
                 mask=strip.getchannel('A')
